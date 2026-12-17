@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#0f1113">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <!-- ?v= 숫자는 고칠 때마다 하나씩 올리면 방문자 브라우저가 옛 파일을 쓰지 않아요 -->
   <script type="importmap">
-    {"imports": {"three": "./vendor/three.module.min.js", "three/addons/": "./vendor/", "./content.js": "./content.js?v=9", "./js/i18n.js": "./js/i18n.js?v=9", "./js/landmarks.js": "./js/landmarks.js?v=9", "./js/page.js": "./js/page.js?v=9", "./js/physics.js": "./js/physics.js?v=9", "./js/render.js": "./js/render.js?v=9", "./js/terrain.js": "./js/terrain.js?v=9", "./js/textures.js": "./js/textures.js?v=9", "./js/world.js": "./js/world.js?v=9", "./toys/_template.js": "./toys/_template.js?v=9", "./toys/balls.js": "./toys/balls.js?v=9", "./toys/brush.js": "./toys/brush.js?v=9", "./toys/ecosystem.js": "./toys/ecosystem.js?v=9", "./toys/fireworks.js": "./toys/fireworks.js?v=9", "./toys/people.js": "./toys/people.js?v=9", "./toys/pond.js": "./toys/pond.js?v=9", "./toys/possess.js": "./toys/possess.js?v=9", "./toys/xylophone.js": "./toys/xylophone.js?v=9"}}
+    {"imports": {"three": "./vendor/three.module.min.js", "three/addons/": "./vendor/", "./content.js": "./content.js?v=10", "./js/i18n.js": "./js/i18n.js?v=10", "./js/landmarks.js": "./js/landmarks.js?v=10", "./js/page.js": "./js/page.js?v=10", "./js/physics.js": "./js/physics.js?v=10", "./js/render.js": "./js/render.js?v=10", "./js/terrain.js": "./js/terrain.js?v=10", "./js/textures.js": "./js/textures.js?v=10", "./js/world.js": "./js/world.js?v=10", "./toys/_template.js": "./toys/_template.js?v=10", "./toys/balls.js": "./toys/balls.js?v=10", "./toys/brush.js": "./toys/brush.js?v=10", "./toys/ecosystem.js": "./toys/ecosystem.js?v=10", "./toys/fireworks.js": "./toys/fireworks.js?v=10", "./toys/people.js": "./toys/people.js?v=10", "./toys/pond.js": "./toys/pond.js?v=10", "./toys/possess.js": "./toys/possess.js?v=10", "./toys/xylophone.js": "./toys/xylophone.js?v=10"}}
   </script>
 </head>
 <body>
@@ -30,6 +30,7 @@
   <aside id="panel" aria-label="소개" data-en-label="About">
     <div class="panel-head">
       <div class="id">
+        <img class="photo" id="p-photo" alt="" hidden>
         <h1 id="p-name"></h1>
         <p class="en" id="p-name-en"></p>
       </div>
@@ -87,6 +88,7 @@
   <!-- 3D 를 쓸 수 없을 때 보이는 전체 페이지 -->
   <main id="page" hidden>
     <header class="page-hero">
+      <img class="photo" id="pg-photo" alt="" hidden>
       <h1 id="pg-name"></h1>
       <p class="role" id="pg-role"></p>
       <p class="tagline" id="pg-tagline"></p>
@@ -97,6 +99,6 @@
   </main>
 
   <noscript><p class="noscript">이 페이지는 자바스크립트가 필요해요. · This page needs JavaScript.</p></noscript>
-  <script type="module" src="./js/page.js?v=9"></script>
+  <script type="module" src="./js/page.js?v=10"></script>
 </body>
 </html>

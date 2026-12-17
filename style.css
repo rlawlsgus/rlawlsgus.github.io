@@ -82,6 +82,11 @@ h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.025em; line-height:
 }
 .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 24px 0; }
 .panel-head h1 { font-size: 26px; }
+.panel-head .id.has-photo { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+.panel-head .id.has-photo .photo { grid-row: 1 / span 2; }
+.panel-head .id.has-photo h1, .panel-head .id.has-photo .en { grid-column: 2; }
+.photo { display: block; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--line, #ddd); }
+.page-hero .photo { width: 96px; height: 96px; margin-bottom: 16px; }
 .panel-head .en { margin: 2px 0 0; color: var(--ink-3); font-size: 13px; letter-spacing: 0.02em; }
 #panel-main { display: flex; flex-direction: column; min-height: 0; flex: 1; padding: 0 24px; }
 .role { margin: 14px 0 0; font-size: 13px; color: var(--ink-2); }

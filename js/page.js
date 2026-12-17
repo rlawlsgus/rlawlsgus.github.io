@@ -48,6 +48,16 @@ $('#p-name-en').lang = LANG === 'en' ? 'ko' : 'en';
 $('#p-role').textContent = P.role || '';
 $('#p-tagline').textContent = P.tagline || '';
 $('#p-links').innerHTML = linksHTML();
+// 프로필 사진: 파일이 있을 때만 보여요
+function showPhoto(img) {
+  if (!img || !P.photo) return;
+  img.alt = bigName || '';
+  img.onload = () => { img.hidden = false; img.parentElement.classList.add('has-photo'); };
+  img.onerror = () => { img.remove(); };
+  img.src = P.photo;
+}
+showPhoto($('#p-photo'));
+showPhoto($('#pg-photo'));
 if (SITE.placeholder) $('#sample').hidden = false;
 
 const tabs = $('#tabs'), body = $('#panel-body');

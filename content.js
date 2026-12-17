@@ -23,13 +23,17 @@ export default {
       role: 'Undergraduate Researcher, IIIXR Lab · Department of Computer Science and Engineering, Korea University',
       interests: ['Crowd simulation', 'Vision-Language-Action agents', 'World models', 'Human-like navigation', 'XR']
     },
-    email: '' // 예: 'me@example.com'
+    email: 'rlawlsgus0623@korea.ac.kr',
+    // 프로필 사진. assets 폴더에 photo.jpg 라는 이름으로 넣으면 이름 옆에 나와요.
+    // 다른 이름이나 형식(png 등)이면 아래 주소를 바꾸세요. 파일이 없으면 사진 자리는 안 보여요.
+    photo: 'assets/photo.jpg'
   },
 
   // 바깥 링크. 순서대로 보여요.
   links: [
     { label: 'GitHub', url: 'https://github.com/rlawlsgus' },
     { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=FC8y9HQAAAAJ' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/진현-김-3301893b3' },
     { label: 'IIIXR Lab', url: 'https://iiixr.korea.ac.kr/' }
     // { label: 'CV (PDF)', url: '' }   // CV 파일 주소가 생기면 앞의 // 를 지우세요
   ],
@@ -99,7 +103,7 @@ export default {
   // at(선택): [x, z] 자리 (가운데 풀밭 반지름은 약 36m), face(선택): 바라보는 각도(라디안)
   sections: [
     { id: 'about', title: '소개', en: { title: 'About' } },
-    { id: 'papers', title: '논문', en: { title: 'Papers' } },
+    { id: 'papers', title: '논문', en: { title: 'Publications' } },
     { id: 'news', title: '소식', en: { title: 'News' } },
     { id: 'cv', title: '이력', en: { title: 'CV' } },
     { id: 'github', title: 'GitHub' }

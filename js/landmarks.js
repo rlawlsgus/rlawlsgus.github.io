@@ -583,7 +583,8 @@ function addWindow(k, x, y, w, h, t, o = {}) {
     k.box(w + 2 * tw, tw, 0.03, o.trim, x, y + h + tw / 2, tz);
     k.box(tw, h, 0.03, o.trim, x - w / 2 - tw / 2, y + h / 2, tz); k.box(tw, h, 0.03, o.trim, x + w / 2 + tw / 2, y + h / 2, tz);
   }
-  if (o.sill) k.box(w + 0.18, 0.05, 0.16, o.sill, x, y - 0.025, t / 2 + 0.05);
+  // 창턱은 벽 앞면에서 시작해요. 벽 속으로 들어가면 창 구멍 바닥과 창턱 윗면이 같은 높이에서 깜빡여요.
+  if (o.sill) k.box(w + 0.18, 0.05, 0.13, o.sill, x, y - 0.025, t / 2 + 0.065);
 }
 // 박공 지붕 한 쌍. 용마루가 local z 방향, 처마가 ±x 쪽
 function gableRoof(k, { half, wallTop, pitch, over, side, depth, th, mat, trim, cap }) {
@@ -666,7 +667,9 @@ const MODELS = {
     k.cyl(0.09, 0.1, 0.28, 10, m.clay, 1.33, cTop + 0.23, -1.1); k.cyl(0.09, 0.1, 0.22, 10, m.clay, 1.58, cTop + 0.2, -1.1);
     // 현관 포치: 데크, 계단, 기둥, 지붕
     const px = -1.15, pz = D / 2 + 0.7;
-    k.box(2.6, 0.12, 1.4, m.deck, px, B - 0.06, pz);
+    // 데크는 기단 끝(D/2 + 0.07)에서 시작해요. 기단 윗면과 겹치면 같은 높이의 두 면이 깜빡여요.
+    const dz0 = D / 2 + 0.07, dz1 = D / 2 + 1.4;
+    k.box(2.6, 0.12, dz1 - dz0, m.deck, px, B - 0.06, (dz0 + dz1) / 2);
     k.box(2.5, B - 0.12, 1.3, m.concrete, px, (B - 0.12) / 2, pz);
     k.box(1.4, 0.27, 0.3, m.concrete, px, 0.135, D / 2 + 1.55); k.box(1.4, 0.135, 0.3, m.concrete, px, 0.0675, D / 2 + 1.85);
     for (const sx of [-1, 1]) k.box(0.11, 2.62, 0.11, m.trim, px + sx * 1.18, B + 1.31, D / 2 + 1.28);
@@ -694,14 +697,15 @@ const MODELS = {
   // 논문: 작은 도서관 (돌 기단과 계단, 기둥 네 개의 현관, 박공, 책장이 비치는 높은 창)
   library(S) {
     const m = mats(), k = new Kit();
-    const title = sectionTitle(S, 'papers', 'Papers');
+    const title = sectionTitle(S, 'papers', 'Publications');
     const PH = 0.9, bz0 = -3.4, bz1 = 1.2, BW = 6.2, Hb = 4.2, T = 0.3, ent0 = 4.9, ent1 = 5.75;
     const zc = (bz0 + bz1) / 2;
     // 기단과 계단
     k.box(7.4, PH - 0.1, 7.0, m.ashlar, 0, (PH - 0.1) / 2, -0.2);
     k.box(7.6, 0.1, 7.2, m.ashlarLight, 0, PH - 0.05, -0.2);
     for (let i = 0; i < 3; i++) { const top = PH - (i + 1) * 0.225; k.box(4.4, top, 0.3, m.ashlarLight, 0, top / 2, 3.4 + 0.15 + i * 0.3); }
-    for (const sx of [-1, 1]) k.box(0.55, PH, 0.95, m.ashlar, sx * 2.48, PH / 2, 3.85);
+    // 계단 옆 볼은 기단 윗판 끝(z 3.4)부터: 겹치면 같은 높이의 윗면이 깜빡여요
+    for (const sx of [-1, 1]) k.box(0.55, PH, 0.925, m.ashlar, sx * 2.48, PH / 2, 3.8625);
     // 몸채 벽
     const winL = { glass: m.shelfGlass, frame: m.bronze, cols: 2, rows: 3, sill: m.ashlarLight };
     k.at(0, PH, bz1 - T / 2, 0, () => {
@@ -814,7 +818,8 @@ const MODELS = {
     k.box(1.2, 0.05, 0.36, m.kioskTrim, 0.55, b + 0.9, D / 2 + 0.16);
     const stack = (x, y, z, n = 6) => {
       k.box(0.34, 0.012 * n, 0.24, m.paper, x, y + 0.006 * n, z);
-      k.add(boxGeo(0.34, 0.002, 0.24, true), m.newspaper, x, y + 0.012 * n + 0.001, z);
+      // 맨 위 신문은 6mm 두께: 너무 얇으면 아래 종이 더미 윗면과 멀리서 깜빡여요
+      k.add(boxGeo(0.34, 0.006, 0.24, true), m.newspaper, x, y + 0.012 * n + 0.003, z);
     };
     stack(0.22, b + 0.925, D / 2 + 0.17, 8); stack(0.6, b + 0.925, D / 2 + 0.17, 5); stack(0.95, b + 0.925, D / 2 + 0.17, 10);
     // 줄무늬 차양
